@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args: {SRE_REQUIRE_LOCKS: '${SRE_REQUIRE_LOCKS:-0}'}
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      SRE_ENGINEER_TOKEN: ${SRE_ENGINEER_TOKEN:?Run scripts/init_env.py}
+      SRE_APPROVER_TOKEN: ${SRE_APPROVER_TOKEN:?Run scripts/init_env.py}
+      SRE_EVALUATOR_TOKEN: ${SRE_EVALUATOR_TOKEN:-}
+      SRE_EVAL_SAMPLE_RATE: ${SRE_EVAL_SAMPLE_RATE:-0}
+      SRE_JUDGE_MODEL: ${SRE_JUDGE_MODEL:-}
+      SRE_DB: /data/sre.sqlite
+      LANGSMITH_TRACING: 'false'
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes: [sre_data:/data]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+  frontend:
+    build:
+      context: ./frontend
+      args: {SRE_REQUIRE_LOCKS: '${SRE_REQUIRE_LOCKS:-0}'}
+    ports: ['127.0.0.1:${SRE_HOST_PORT:-8080}:8080']
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/health']
+      interval: 5s
+      timeout: 4s
+      retries: 10
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  sre_data:

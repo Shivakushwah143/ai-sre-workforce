@@ -1,0 +1,5 @@
+compose.yaml valid YAML ['services', 'volumes']
+.github/workflows/release-verification.yml valid YAML ['name', 'on', 'permissions', 'jobs']
+frontend/package.json valid JSON
+datasets/incidents.json valid JSON
+Python compileall and shell syntax passed (preceding commands).

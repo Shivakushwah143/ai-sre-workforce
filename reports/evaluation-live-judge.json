@@ -1,0 +1,22 @@
+{
+  "scope": "one live Groq judge call on a synthetic deployment paraphrase",
+  "model": "openai/gpt-oss-20b",
+  "status": "completed",
+  "result": {
+    "grade": {
+      "correctness": 2,
+      "faithfulness": 2,
+      "remediation": 2,
+      "evidence_ids": [
+        "L1",
+        "M1",
+        "D1"
+      ],
+      "rationale": "The report correctly identifies a deployment regression (missing PAYMENT_REGION config in release\u202f42) that aligns with the reference cause. All factual claims are supported by the provided logs, metrics, and deployment records, and the recommended rollback action matches the reference."
+    },
+    "model": "openai/gpt-oss-20b",
+    "rubric": "sre-investigation/v1",
+    "input_tokens": 495,
+    "output_tokens": 486
+  }
+}

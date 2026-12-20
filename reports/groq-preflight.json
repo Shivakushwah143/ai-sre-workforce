@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "model": "openai/gpt-oss-20b",
+  "sdk_versions": {
+    "langchain-groq": "1.1.2",
+    "groq": "0.37.1",
+    "langchain": "1.2.10",
+    "deepagents": "0.3.12",
+    "langgraph": "1.0.8",
+    "mcp": "1.26.0"
+  },
+  "tool_call": true,
+  "tool_roundtrip": true,
+  "json_mode": true,
+  "trace": {
+    "trace_id": "6f999f4ca5fa4d77a309b20ec44de210",
+    "metrics": [
+      {
+        "name": "input_tokens",
+        "value": 136,
+        "parent_id": "2b848e5a9f3a4ffa9609d6fae8422bf9"
+      },
+      {
+        "name": "output_tokens",
+        "value": 59,
+        "parent_id": "2b848e5a9f3a4ffa9609d6fae8422bf9"
+      },
+      {
+        "name": "total_tokens",
+        "value": 195,
+        "parent_id": "2b848e5a9f3a4ffa9609d6fae8422bf9"
+      },
+      {
+        "name": "input_tokens",
+        "value": 169,
+        "parent_id": "8e1c08d3393a4143b02e8293211398a9"
+      },
+      {
+        "name": "output_tokens",
+        "value": 99,
+        "parent_id": "8e1c08d3393a4143b02e8293211398a9"
+      },
+      {
+        "name": "total_tokens",
+        "value": 268,
+        "parent_id": "8e1c08d3393a4143b02e8293211398a9"
+      },
+      {
+        "name": "input_tokens",
+        "value": 115,
+        "parent_id": "52d470ba3f9e4281bdb2bb8ea3dfeb5f"
+      },
+      {
+        "name": "output_tokens",
+        "value": 52,
+        "parent_id": "52d470ba3f9e4281bdb2bb8ea3dfeb5f"
+      },
+      {
+        "name": "total_tokens",
+        "value": 167,
+        "parent_id": "52d470ba3f9e4281bdb2bb8ea3dfeb5f"
+      }
+    ],
+    "spans": [
+      {
+        "id": "2b848e5a9f3a4ffa9609d6fae8422bf9",
+        "parent_id": null,
+        "name": "groq.inference",
+        "start_ns": 1168457200,
+        "end_ns": 2234351300,
+        "status": "ok",
+        "error_type": null,
+        "duration_ms": 1065.8941
+      },
+      {
+        "id": "8e1c08d3393a4143b02e8293211398a9",
+        "parent_id": null,
+        "name": "groq.inference",
+        "start_ns": 2235958200,
+        "end_ns": 2733797500,
+        "status": "ok",
+        "error_type": null,
+        "duration_ms": 497.8393
+      },
+      {
+        "id": "52d470ba3f9e4281bdb2bb8ea3dfeb5f",
+        "parent_id": null,
+        "name": "groq.inference",
+        "start_ns": 2734478600,
+        "end_ns": 3255722400,
+        "status": "ok",
+        "error_type": null,
+        "duration_ms": 521.2438
+      }
+    ],
+    "elapsed_ms": 2087.2652
+  }
+}

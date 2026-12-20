@@ -1,0 +1,21 @@
+python_locks: failed (exit 1)
+npm_lock: failed (exit 1)
+python_install: blocked (resolved locks and Python 3.12 required)
+npm_ci: blocked (resolved npm lock required)
+local_python: blocked (mandatory tests skipped)
+framework_integration: blocked (dependency install not verified)
+groq_preflight: blocked (live key and installed frameworks required)
+live_agent_integration: blocked (live key and installed frameworks required)
+frontend_unit: passed
+frontend_build: blocked (npm ci not verified)
+playwright_install: blocked (npm ci not verified)
+docker_engine: blocked (Docker executable unavailable)
+docker_build: blocked (Docker engine unavailable)
+docker_start: blocked (container build not verified)
+container_http: blocked (Compose startup not verified)
+live_evaluation: blocked (Compose startup and Groq key required)
+browser_e2e: blocked (Compose startup and Groq key required)
+restart_persistence: blocked (Compose startup and Groq key required)
+approved_documentation: blocked (original v0.2 package and seven improvements require source reconciliation and recorded approval)
+
+Full verification exit code: 1

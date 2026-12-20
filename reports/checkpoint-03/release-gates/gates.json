@@ -1,0 +1,95 @@
+{
+  "status": "not_verified",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "gates": {
+    "python_locks": {
+      "status": "failed",
+      "reason": "exit 1",
+      "exit_code": 1,
+      "seconds": 0.098,
+      "log": "python_locks.txt"
+    },
+    "npm_lock": {
+      "status": "failed",
+      "reason": "exit 1",
+      "exit_code": 1,
+      "seconds": 0.465,
+      "log": "npm_lock.txt"
+    },
+    "python_install": {
+      "status": "blocked",
+      "reason": "resolved locks and Python 3.12 required"
+    },
+    "npm_ci": {
+      "status": "blocked",
+      "reason": "resolved npm lock required"
+    },
+    "local_python": {
+      "status": "blocked",
+      "reason": "mandatory tests skipped",
+      "exit_code": 0,
+      "seconds": 7.188,
+      "log": "local_python.txt"
+    },
+    "framework_integration": {
+      "status": "blocked",
+      "reason": "dependency install not verified"
+    },
+    "groq_preflight": {
+      "status": "blocked",
+      "reason": "live key and installed frameworks required"
+    },
+    "live_agent_integration": {
+      "status": "blocked",
+      "reason": "live key and installed frameworks required"
+    },
+    "frontend_unit": {
+      "status": "passed",
+      "reason": "",
+      "exit_code": 0,
+      "seconds": 0.289,
+      "log": "frontend_unit.txt"
+    },
+    "frontend_build": {
+      "status": "blocked",
+      "reason": "npm ci not verified"
+    },
+    "playwright_install": {
+      "status": "blocked",
+      "reason": "npm ci not verified"
+    },
+    "docker_engine": {
+      "status": "blocked",
+      "reason": "Docker executable unavailable"
+    },
+    "docker_build": {
+      "status": "blocked",
+      "reason": "Docker engine unavailable"
+    },
+    "docker_start": {
+      "status": "blocked",
+      "reason": "container build not verified"
+    },
+    "container_http": {
+      "status": "blocked",
+      "reason": "Compose startup not verified"
+    },
+    "live_evaluation": {
+      "status": "blocked",
+      "reason": "Compose startup and Groq key required"
+    },
+    "browser_e2e": {
+      "status": "blocked",
+      "reason": "Compose startup and Groq key required"
+    },
+    "restart_persistence": {
+      "status": "blocked",
+      "reason": "Compose startup and Groq key required"
+    },
+    "approved_documentation": {
+      "status": "blocked",
+      "reason": "original v0.2 package and seven improvements require source reconciliation and recorded approval"
+    }
+  }
+}

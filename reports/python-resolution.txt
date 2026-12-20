@@ -1,0 +1,6 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Requirement already satisfied: fastapi==0.128.2 in /opt/pyvenv/lib/python3.13/site-packages (from -r backend/requirements.txt (line 2)) (0.128.2)
+Requirement already satisfied: uvicorn==0.48.0 in /opt/pyvenv/lib/python3.13/site-packages (from -r backend/requirements.txt (line 3)) (0.48.0)
+Requirement already satisfied: pydantic==2.13.5 in /opt/pyvenv/lib/python3.13/site-packages (from -r backend/requirements.txt (line 4)) (2.13.5)
+ERROR: Could not find a version that satisfies the requirement langchain==1.2.10 (from versions: none)
+ERROR: No matching distribution found for langchain==1.2.10

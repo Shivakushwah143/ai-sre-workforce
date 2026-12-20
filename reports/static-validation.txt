@@ -1,0 +1,3 @@
+Python compileall: passed
+Shell syntax: passed
+Compose YAML parse and manifest JSON parse: passed (not Docker Compose validation)

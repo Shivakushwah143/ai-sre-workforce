@@ -1,0 +1,57 @@
+{
+  "scope": "one local MCP stdio collection per mode on the same synthetic fixture; no Groq",
+  "results": {
+    "baseline": {
+      "active_ms": 6238.9158,
+      "approval_wait_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "components_ms": {
+        "analysis_ms": null,
+        "collection_ms": 6238.9158,
+        "simulated_tool_ms": null,
+        "mcp_protocol_init_ms": 4587.1533,
+        "mcp_tool_ms": 14.2878,
+        "local_quota_ms": null,
+        "retry_backoff_ms": null,
+        "provider_roundtrip_ms": null,
+        "client_gate_ms": null
+      },
+      "provider_ms": {
+        "queue_time": null,
+        "prompt_time": null,
+        "completion_time": null,
+        "total_time": null
+      },
+      "retry_count": 0,
+      "provider_attempts": 0
+    },
+    "improved": {
+      "active_ms": 2174.3413,
+      "approval_wait_ms": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "total_tokens": null,
+      "components_ms": {
+        "analysis_ms": null,
+        "collection_ms": 2174.3413,
+        "simulated_tool_ms": null,
+        "mcp_protocol_init_ms": 1980.5896,
+        "mcp_tool_ms": 14.6338,
+        "local_quota_ms": null,
+        "retry_backoff_ms": null,
+        "provider_roundtrip_ms": null,
+        "client_gate_ms": null
+      },
+      "provider_ms": {
+        "queue_time": null,
+        "prompt_time": null,
+        "completion_time": null,
+        "total_time": null
+      },
+      "retry_count": 0,
+      "provider_attempts": 0
+    }
+  }
+}

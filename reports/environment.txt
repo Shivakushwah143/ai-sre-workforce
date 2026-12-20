@@ -1,0 +1,12 @@
+Python 3.13.5
+v22.16.0
+10.9.2
+Docker executable: unavailable
+langchain False
+langgraph False
+deepagents False
+mcp False
+langchain_groq False
+fastapi True
+opentelemetry True
+GROQ_API_KEY configured: False

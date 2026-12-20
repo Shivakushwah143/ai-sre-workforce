@@ -1,0 +1,107 @@
+import asyncio,contextlib,os,secrets,time,logging,json
+from pathlib import Path
+from contextlib import asynccontextmanager
+from typing import Literal
+from fastapi import FastAPI,Depends,HTTPException,Request
+from fastapi.responses import JSONResponse
+from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
+from pydantic import BaseModel,Field,ConfigDict
+from .policy import Principal,Role,Denied,sanitize_evidence,suspicious_evidence,Proposal
+from .runtime import Runtime
+from .fixtures import cases
+from .tracing import Trace
+
+class Create(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    fixture:str=Field(max_length=80)
+    query:str=Field(min_length=3,max_length=1000)
+    mode:Literal['baseline','improved']='improved'
+class Decision(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    digest:str=Field(pattern='^[a-f0-9]{64}$')
+    approve:bool
+
+def create_app(path=None, *, worker=True, identities=None):
+    data=Path(path or os.getenv('SRE_DB','/data/sre.sqlite')); data.parent.mkdir(parents=True,exist_ok=True)
+    store=Runtime(data); bearer=HTTPBearer(auto_error=False)
+    if identities is None:
+        identities=[(os.getenv('SRE_ENGINEER_TOKEN',''),Principal('engineer','lab',Role.INVESTIGATOR)),(os.getenv('SRE_APPROVER_TOKEN',''),Principal('approver','lab',Role.APPROVER))]
+    valid=[x for x in identities if len(x[0])>=24]
+    if len({x[0] for x in valid})!=len(valid): raise RuntimeError('distinct tokens required')
+    async def auth(creds:HTTPAuthorizationCredentials|None=Depends(bearer)):
+        if creds:
+            for token,p in valid:
+                if secrets.compare_digest(creds.credentials,token): return p
+        raise HTTPException(401,'Authentication required')
+    async def loop():
+        while True:
+            i=store.claim()
+            if not i: await asyncio.sleep(.3); continue
+            try:
+                from .workflow import execute
+                await execute(store,i)
+            except Exception as e: store.update(i,job='failed',error=type(e).__name__)
+    @asynccontextmanager
+    async def lifespan(app):
+        task=None; lock=None
+        if worker:
+            if len(valid)!=2: raise RuntimeError('Configure distinct engineer and approver tokens, each at least 24 characters')
+            import fcntl
+            lock=open(data.with_suffix('.worker.lock'),'a'); fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            store.recover(); task=asyncio.create_task(loop())
+        try: yield
+        finally:
+            if task:
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError): await task
+            if lock: lock.close()
+    app=FastAPI(title='AI SRE Workforce',version='0.2.1-candidate',lifespan=lifespan); app.state.store=store
+    @app.exception_handler(Denied)
+    async def denied(request,exc): return JSONResponse(status_code=403,content={'detail':'Policy denied request'})
+    @app.middleware('http')
+    async def timing(request:Request,call_next):
+        start=time.perf_counter(); response=await call_next(request); duration=(time.perf_counter()-start)*1000; response.headers['Server-Timing']=f'api;dur={duration:.3f}'; response.headers['Cache-Control']='no-store'; route=request.scope.get('route'); logging.getLogger('sre.api').info(json.dumps({'event':'http_request','method':request.method,'route':getattr(route,'path','unknown'),'status':response.status_code,'duration_ms':round(duration,3)})); return response
+    @app.get('/health')
+    async def health(): return {'status':'ok','groq_configured':bool(os.getenv('GROQ_API_KEY')),'worker_enabled':worker}
+    @app.get('/api/me')
+    def me(p=Depends(auth)): return {'subject':p.subject,'role':p.role,'tenant':p.tenant}
+    @app.get('/api/fixtures')
+    def fixtures(p=Depends(auth)): return [{k:c[k] for k in ('id','service','query')} for c in cases().values()]
+    @app.get('/api/incidents')
+    def list_incidents(p=Depends(auth)): return store.list_runs(p)
+    @app.post('/api/incidents',status_code=202)
+    def create(body:Create,p=Depends(auth)):
+        if body.fixture not in cases(): raise HTTPException(404,'Unknown fixture')
+        if suspicious_evidence(body.query) or sanitize_evidence(body.query)!=body.query: raise Denied('unsafe query')
+        start=time.perf_counter_ns(); trace=Trace()
+        with trace.span('api.incident_submit'): i=store.submit(p,cases()[body.fixture],body.query,body.mode)
+        store.save_trace(i,trace.export()); return {'id':i}
+    @app.get('/api/incidents/{i}')
+    def detail(i:str,p=Depends(auth)):
+        d=store.detail(p,i)
+        if d['status']=='awaiting_approval' and d['run']['job']=='waiting': d['proposal_digest']=Proposal(i,d['tenant'],d['action'],d['service'],d['revision']).digest()
+        return d
+    @app.post('/api/incidents/{i}/decision',status_code=202)
+    def decide(i:str,body:Decision,p=Depends(auth)):
+        d=store.detail(p,i)
+        if d['run']['job']!='waiting': raise Denied('not awaiting graph interrupt')
+        trace=Trace()
+        with trace.span('api.approval'): store.decide_bound(p,i,body.digest,body.approve)
+        store.save_trace(i,trace.export()); return {'accepted':True}
+    @app.post('/api/incidents/{i}/resume',status_code=202)
+    def resume(i:str,p=Depends(auth)): store.requeue(p,i); return {'accepted':True}
+    @app.get('/api/benchmark')
+    def benchmark(p=Depends(auth)):
+        from statistics import median,quantiles
+        rows=store.list_runs(p); result={}
+        for mode in ('baseline','improved'):
+            samples=[]
+            for row in rows:
+                if row['mode']!=mode or row['job'] not in ('waiting','done'): continue
+                d=store.detail(p,row['id']); spans=[s for t in d['traces'] for s in t['spans'] if s['name']=='workflow.collect_evidence' and s['status']=='ok']
+                if spans: samples.append({'id':row['id'],'fixture':row['fixture'],'collection_ms':spans[0]['duration_ms'],'active_ms':sum(t['elapsed_ms'] for t in d['traces']),'query':d['run']['query'],'evaluation':d['evaluation']})
+            vals=sorted(s['collection_ms'] for s in samples)
+            import math
+            result[mode]={'n':len(vals),'median_collection_ms':median(vals) if vals else None,'p95_collection_ms':vals[math.ceil(.95*len(vals))-1] if vals else None,'samples':samples}
+        return result
+    return app

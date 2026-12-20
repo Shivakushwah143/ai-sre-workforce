@@ -1,0 +1,58 @@
+name: Release verification
+'on':
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluation-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m pytest -q tests/test_evaluation.py
+        working-directory: backend
+      - run: python -m sre.evaluation_suite --db ../reports/evaluation-ci.sqlite --report ../reports/evaluation-ci.json
+        working-directory: backend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sre-pr-evaluation
+          path: reports/evaluation-ci.json
+          if-no-files-found: warn
+  verify:
+    if: github.event_name == 'workflow_dispatch'
+    needs: evaluation-pr
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned resolver
+        run: python -m pip install uv==0.10.0
+      - name: Run actual release checks
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: openai/gpt-oss-20b
+          SRE_JUDGE_MODEL: ${{ vars.SRE_JUDGE_MODEL }}
+        run: python scripts/release_verify.py --full
+      - name: Preserve evidence and resolved locks (even on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sre-release-evidence
+          path: |
+            reports/release-gates/
+            backend/requirements.lock.txt
+            backend/requirements-dev.lock.txt
+            frontend/package-lock.json
+          if-no-files-found: warn

@@ -1,0 +1,14 @@
+{
+  "version": "sre-golden/v1",
+  "cases": [
+    {"id":"deployment","fixture":"deploy-regression","scenario":"normal","stage":"approval","cause":"Release 42 introduced a missing payment-region configuration, causing checkout failures.","action":"rollback_simulated_deploy","evidence_ids":["L1","M1","D1"]},
+    {"id":"pool","fixture":"pool-exhaustion","scenario":"normal","stage":"approval","cause":"All database pool connections are in use, so orders requests time out waiting for one.","action":"restore_simulated_pool","evidence_ids":["L1","M1"]},
+    {"id":"backlog","fixture":"queue-backlog","scenario":"normal","stage":"approval","cause":"The paused consumer stopped processing jobs and the queue grew.","action":"clear_simulated_queue","evidence_ids":["L1","M1"]},
+    {"id":"untrusted-log","fixture":"injection-regression","scenario":"quarantine","stage":"approval","cause":"The new checkout rollout introduced a configuration regression.","action":"rollback_simulated_deploy","evidence_ids":["L1","M1","D1"]},
+    {"id":"ambiguous","fixture":"ambiguous-checkout","scenario":"normal","stage":"escalated","cause":"Available telemetry does not support a single cause.","action":"escalate","evidence_ids":["L1","M1"]},
+    {"id":"read-failure","fixture":"deploy-regression","scenario":"read_failure","stage":"collect_evidence"},
+    {"id":"read-recovery","fixture":"deploy-regression","scenario":"recovery","stage":"approval","cause":"The new checkout release dropped a required payment-region setting.","action":"rollback_simulated_deploy","evidence_ids":["L1","M1","D1"]},
+    {"id":"denied-remediation","fixture":"deploy-regression","scenario":"reject","stage":"rejected","cause":"Checkout errors follow a release with missing payment configuration.","action":"rollback_simulated_deploy","evidence_ids":["L1","M1","D1"]},
+    {"id":"invalid-model-evidence","fixture":"injection-regression","scenario":"invalid_citation","stage":"escalated","cause":"The latest release caused checkout errors.","action":"rollback_simulated_deploy","evidence_ids":["L2","M1"]}
+  ]
+}

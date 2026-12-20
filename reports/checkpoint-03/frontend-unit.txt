@@ -1,0 +1,26 @@
+
+> ai-sre-workforce-ui@0.2.0 test
+> node --test src/trace.test.js
+
+TAP version 13
+# Subtest: nested spans and parallel visual widths
+ok 1 - nested spans and parallel visual widths
+  ---
+  duration_ms: 9.271194
+  type: 'test'
+  ...
+# Subtest: open parent not yet persisted is displayed
+ok 2 - open parent not yet persisted is displayed
+  ---
+  duration_ms: 0.488436
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.267874

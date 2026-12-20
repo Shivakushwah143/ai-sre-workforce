@@ -1,0 +1,9 @@
+warning: The requested Python version 3.12 is not available; 3.13.5 will be used to build dependencies instead.
+  × No solution found when resolving dependencies:
+  ╰─▶ Because deepagents was not found in the cache and you require
+      deepagents==0.3.12, we can conclude that your requirements are
+      unsatisfiable.
+
+      hint: Packages were unavailable because the network was disabled. When
+      the network is disabled, registry packages may only be read from the
+      cache.

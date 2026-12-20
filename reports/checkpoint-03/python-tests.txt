@@ -1,0 +1,6 @@
+..................sss..                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_framework_integration.py:10: could not import 'mcp': No module named 'mcp'
+SKIPPED [1] tests/test_framework_integration.py:16: could not import 'langgraph': No module named 'langgraph'
+SKIPPED [1] tests/test_framework_integration.py:30: No GROQ_API_KEY
+20 passed, 3 skipped in 1.22s

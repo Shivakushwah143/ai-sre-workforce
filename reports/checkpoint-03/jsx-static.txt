@@ -1,0 +1,4 @@
+Syntax parse passed: frontend/src/main.jsx
+Syntax parse passed: frontend/e2e/workforce.spec.js
+Syntax parse passed: frontend/vite.config.js
+Syntax parse passed: frontend/src/trace.js

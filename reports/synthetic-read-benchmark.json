@@ -1,0 +1,140 @@
+{
+  "scope": "synthetic asyncio read latency; no model, MCP transport, HTTP or production traffic",
+  "python": "3.13.5",
+  "platform": "Linux",
+  "baseline": {
+    "n": 12,
+    "p50_ms": 110.874866,
+    "min_ms": 110.704312,
+    "max_ms": 111.346496,
+    "samples_ms": [
+      111.295056,
+      110.891957,
+      111.346496,
+      110.902887,
+      110.852251,
+      110.862237,
+      110.871382,
+      110.87835,
+      110.912868,
+      110.831541,
+      110.798679,
+      110.704312
+    ]
+  },
+  "candidate": {
+    "n": 12,
+    "p50_ms": 50.840086,
+    "min_ms": 50.600891,
+    "max_ms": 52.152455,
+    "samples_ms": [
+      50.852375,
+      50.848812,
+      52.152455,
+      50.83136,
+      50.773264,
+      50.600891,
+      50.870112,
+      51.126678,
+      50.663351,
+      50.63232,
+      50.924796,
+      50.631308
+    ]
+  },
+  "median_reduction_percent": 54.1464284610725,
+  "example_traces": {
+    "sequential": {
+      "trace_id": "effd72e256704984bdc6cf15b6b984f8",
+      "spans": [
+        {
+          "id": "7bd357a9e2f04b07aa15f549358b635c",
+          "parent_id": null,
+          "name": "simulated_reads",
+          "start_ns": 20295,
+          "end_ns": 110724607,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 110.704312
+        },
+        {
+          "id": "178c286122214927993b7fd05e914dd8",
+          "parent_id": "7bd357a9e2f04b07aa15f549358b635c",
+          "name": "logs",
+          "start_ns": 25950,
+          "end_ns": 35188301,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 35.162351
+        },
+        {
+          "id": "b04a30751681499aa9ac7c8a1a75c336",
+          "parent_id": "7bd357a9e2f04b07aa15f549358b635c",
+          "name": "metrics",
+          "start_ns": 35225241,
+          "end_ns": 85442072,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 50.216831
+        },
+        {
+          "id": "966508e8994f425f81578836a75428a6",
+          "parent_id": "7bd357a9e2f04b07aa15f549358b635c",
+          "name": "deployments",
+          "start_ns": 85493439,
+          "end_ns": 110708813,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 25.215374
+        }
+      ],
+      "elapsed_ms": 110.704312
+    },
+    "parallel": {
+      "trace_id": "ddc9bcc9de8944b0b48ee48f92ac51a1",
+      "spans": [
+        {
+          "id": "dbe7283ea44a413796cf732c4a57a3fe",
+          "parent_id": null,
+          "name": "simulated_reads",
+          "start_ns": 44400,
+          "end_ns": 50675708,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 50.631308
+        },
+        {
+          "id": "7a6833ba6cd74fe5a8ebbb7ce6f8ab49",
+          "parent_id": "dbe7283ea44a413796cf732c4a57a3fe",
+          "name": "logs",
+          "start_ns": 107630,
+          "end_ns": 35520905,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 35.413275
+        },
+        {
+          "id": "f91fbfb1556441c0927b195314e76fde",
+          "parent_id": "dbe7283ea44a413796cf732c4a57a3fe",
+          "name": "metrics",
+          "start_ns": 126324,
+          "end_ns": 50651130,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 50.524806
+        },
+        {
+          "id": "d6314a53bbec4c99a91041a7d030e0e9",
+          "parent_id": "dbe7283ea44a413796cf732c4a57a3fe",
+          "name": "deployments",
+          "start_ns": 134036,
+          "end_ns": 25376451,
+          "status": "ok",
+          "error_type": null,
+          "duration_ms": 25.242415
+        }
+      ],
+      "elapsed_ms": 50.631308
+    }
+  }
+}

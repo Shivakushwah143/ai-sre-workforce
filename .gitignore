@@ -1,0 +1,41 @@
+.env
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.venv/
+
+.lock-venv/
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.sqlite*
+*.worker.lock
+
+.verify-venv/
+reports/release-gates/
+
+.env.backup-*
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python environments
+.venv/
+venv/
+.lock-venv/
+.verify-venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Frontend dependencies
+node_modules/
+dist/
+# Local runtime data
+*.sqlite*
+*.db
+*.log
+data/
+reports/manual-*/
